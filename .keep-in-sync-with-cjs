@@ -1,0 +1,5 @@
+cd /Users/weindel/Code/gitflow-lbem.wiki
+git fetch upstream
+git merge upstream/master
+# Resolve any conflicts if needed
+git push origin master

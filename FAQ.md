@@ -1,9 +1,16 @@
+* **Why git-flow LBEM Edition?**
+
+The LBEM Edition is a fork of [gitflow-cjs](https://github.com/CJ-Systems/gitflow-cjs) that adds productivity features for modern git workflows:
+- **Sync command** - Keep your branch up-to-date with the base branch (like git-town sync)
+- **Propose command** - Create pull/merge requests from the command line
+- **Configurable finish mode** - Choose between local merge or PR workflow
+- **Team configuration** - Share settings via a `.gitflow` file
+
 * **Why git-flow CJS?**
 
 There are a number of outstanding issues and pull requests open on both
 [gitflow-avh](https://github.com/petervanderdoes/gitflow-avh) and on
-[gitflow](https://github.com/nvie/gitflow). This "edition" of git-flow hopes
-to address some of those issues and pull requests.
+[gitflow](https://github.com/nvie/gitflow). The CJS edition of git-flow addresses some of those issues and pull requests.
 
 * **Why a separate edition of git-flow?**
 
@@ -13,6 +20,19 @@ to address some of those issues and pull requests.
   Because of the rewrite we did it seems very likely that the patches for new
   features and bugfixes we create for the AVH Edition are not compatible with
   the original git-flow.
+
+* **What CLI tools does `propose` support?**
+
+  The propose command supports:
+  - **GitHub CLI** (`gh`) - for GitHub repositories
+  - **GitLab CLI** (`glab`) - for GitLab repositories
+  - **Browser fallback** - opens the PR creation URL if no CLI is available
+
+  For Bitbucket, it will always open the browser URL.
+
+* **What is the `.gitflow` file?**
+
+  The `.gitflow` file is a configuration file you can place in your repository root to share git-flow settings with your team. It uses the same INI format as git config and is automatically loaded during `git flow init`. You can export your current settings using `git flow config export`.
 
 * **Can I still do manual branches and merges when I use git-flow?**
 
@@ -53,6 +73,6 @@ to address some of those issues and pull requests.
   Long term support of old releases is a use case that not covered in the [original 
   description of Git Flow](https://nvie.com/posts/a-successful-git-branching-model/). You might for instance have customers running old releases 
   that still require bugfixes and maintenance, even though newer versions have long 
-  since replaced them. The [`git flow support`](https://github.com/CJ-Systems/gitflow-cjs/wiki/Reference:-git-flow-support)
+  since replaced them. The [`git flow support`](https://github.com/LBEM-CH/gitflow-lbem/wiki/Reference:-git-flow-support)
   command creates branches that are _not supposed to be merged back into master_. 
   More info: [SO](https://stackoverflow.com/a/16866118/200987)

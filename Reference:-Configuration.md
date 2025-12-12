@@ -1,5 +1,54 @@
 # Reference: Configuration
 
+## Team Configuration File (.gitflow) - LBEM Edition
+
+The LBEM Edition supports a `.gitflow` configuration file in the repository root. This file is automatically loaded during `git flow init` and allows teams to share git-flow settings.
+
+### Creating a .gitflow file
+
+Export your current configuration:
+```shell
+git flow config export
+```
+
+Or create manually in your repository root:
+```ini
+[branch]
+    master = main
+    develop = develop
+
+[prefix]
+    feature = feature/
+    bugfix = bugfix/
+    release = release/
+    hotfix = hotfix/
+    support = support/
+    versiontag = v
+
+[finish]
+    mode = propose
+
+[sync]
+    strategy = rebase
+
+[propose]
+    open = true
+```
+
+### .gitflow sections
+
+| Section     | Key                                                 | Description                                     |
+| ----------- | --------------------------------------------------- | ----------------------------------------------- |
+| `[branch]`  | `master`                                            | Production branch name                          |
+| `[branch]`  | `develop`                                           | Development branch name                         |
+| `[prefix]`  | `feature`, `bugfix`, `release`, `hotfix`, `support` | Branch prefixes                                 |
+| `[prefix]`  | `versiontag`                                        | Version tag prefix                              |
+| `[finish]`  | `mode`                                              | Finish behavior: `classic`, `propose`, or `ask` |
+| `[sync]`    | `strategy`                                          | Sync strategy: `rebase` or `merge`              |
+| `[propose]` | `open`                                              | Auto-open browser: `true` or `false`            |
+
+---
+
 ### Setting a different remote repo
 A remote repo different from .origin. can be specified in the config file:
 
@@ -158,3 +207,60 @@ You can set these variables using the `git config` command
 gitflow follows the same pattern for reading the options as `git config`.
 You can use the options `--system`, `--global`, `--local` to write to that 
 location and gitflow will behave similar in reading the configuration as git. 
+
+---
+
+## LBEM Edition Configuration Variables
+
+The LBEM Edition adds the following configuration variables:
+
+#### Finish Mode
+Controls how `git flow feature finish` and `git flow bugfix finish` behave.
+
+```shell
+git flow config set finishmode <mode>
+```
+
+| Value     | Description                                  |
+| --------- | -------------------------------------------- |
+| `classic` | Traditional merge into develop (default)     |
+| `propose` | Create a pull request instead of merging     |
+| `ask`     | Prompt each time: classic, propose, or abort |
+
+#### Sync Strategy
+Controls how `git flow feature sync` and `git flow bugfix sync` update branches.
+
+```shell
+git flow config set syncstrategy <strategy>
+```
+
+| Value    | Description                                           |
+| -------- | ----------------------------------------------------- |
+| `rebase` | Rebase feature/bugfix branch on base branch (default) |
+| `merge`  | Merge base branch into feature/bugfix branch          |
+
+#### Propose Browser Open
+Controls whether the browser opens automatically when using `propose`.
+
+```shell
+git flow config set proposeopen <boolean>
+```
+
+| Value   | Description                            |
+| ------- | -------------------------------------- |
+| `true`  | Auto-open browser for PR URL (default) |
+| `false` | Only print PR URL, don't open browser  |
+
+#### Example LBEM Configuration
+
+```shell
+# Set up for PR-based workflow
+git flow config set finishmode propose
+git flow config set syncstrategy rebase
+git flow config set proposeopen true
+
+# Export to share with team
+git flow config export
+git add .gitflow
+git commit -m "Configure git-flow for PR workflow"
+``` 

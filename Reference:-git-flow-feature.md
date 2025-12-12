@@ -226,3 +226,61 @@ show this help
 
 --showcommands  
 Show git commands while executing them
+
+---
+
+### git flow feature sync - Sync feature branch (LBEM Edition)
+
+#### Description
+Synchronize feature branch _\<name>_ with the base branch. This command fetches updates from origin, updates the base branch (develop), and rebases or merges your feature branch on top of it. Inspired by git-town sync.
+
+#### Synopsis
+git flow feature sync [-h] [\<name|nameprefix>]
+
+#### Options
+-h,--[no]help  
+show this help
+
+--showcommands  
+Show git commands while executing them
+
+#### Behavior
+1. Stashes any uncommitted changes
+2. Fetches updates from origin
+3. Updates the base branch (e.g., develop) with remote changes
+4. Rebases or merges your feature branch (based on `syncstrategy` config)
+5. Optionally pushes your branch to origin
+6. Restores stashed changes
+
+#### Configuration
+- `gitflow.syncstrategy` - Set to `rebase` (default) or `merge`
+
+---
+
+### git flow feature propose - Propose feature as PR (LBEM Edition)
+
+#### Description
+Publish feature branch and create a pull/merge request. Uses GitHub CLI (`gh`) or GitLab CLI (`glab`) if available, otherwise opens the PR creation URL in your browser.
+
+#### Synopsis
+git flow feature propose [-h] [\<name|nameprefix>]
+
+#### Options
+-h,--[no]help  
+show this help
+
+--showcommands  
+Show git commands while executing them
+
+#### Behavior
+1. Publishes the feature branch to origin (if not already published)
+2. Detects the forge type (GitHub, GitLab, Bitbucket)
+3. Creates a PR using CLI tools if available:
+   - GitHub: uses `gh pr create`
+   - GitLab: uses `glab mr create`
+4. Falls back to opening PR creation URL in browser if no CLI is available
+5. For Bitbucket, always opens the browser URL
+
+#### Configuration
+- `gitflow.proposeopen` - Set to `true` (default) or `false` to control browser auto-open
+- `gitflow.finishmode` - Set to `propose` to use propose instead of finish by default

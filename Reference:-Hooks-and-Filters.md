@@ -51,6 +51,34 @@ For example:
 * .git/hooks/post-flow-release-finish
 
 There are documented bare-bone scripts available in the doc/gitflow/hooks directory.
-* {post,pre)-flow-feature-{finish,publish,pull,start,track,delete}
+* {post,pre)-flow-feature-{finish,publish,pull,start,track,delete,sync,propose}
+* {post,pre}-flow-bugfix-{finish,publish,pull,start,track,delete,sync,propose}
 * {post,pre}-flow-hotfix-{finish,publish,start,delete}
 * {post,pre}-flow-release-{finish,publish,start,track,delete}
+
+### LBEM Edition Hooks
+
+The LBEM Edition adds hooks for the new `sync` and `propose` commands:
+
+#### Sync hooks
+* `pre-flow-feature-sync` - Called before syncing a feature branch
+* `post-flow-feature-sync` - Called after syncing a feature branch
+* `pre-flow-bugfix-sync` - Called before syncing a bugfix branch
+* `post-flow-bugfix-sync` - Called after syncing a bugfix branch
+
+#### Propose hooks
+* `pre-flow-feature-propose` - Called before proposing a feature as PR
+* `post-flow-feature-propose` - Called after proposing a feature as PR
+* `pre-flow-bugfix-propose` - Called before proposing a bugfix as PR
+* `post-flow-bugfix-propose` - Called after proposing a bugfix as PR
+
+#### Hook environment variables
+
+The following environment variables are available in sync and propose hooks:
+
+| Variable | Description |
+|----------|-------------|
+| `NAME` | The branch name (without prefix) |
+| `BRANCH` | The full branch name |
+| `BASE` | The base branch (e.g., develop) |
+| `ORIGIN` | The remote name |

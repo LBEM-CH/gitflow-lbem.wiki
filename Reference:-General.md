@@ -42,3 +42,24 @@ This is an overview of general commands
  For example: If you are on a feature branch named New1 `git flow rebase -p` will 
  do the same as `git flow feature rebase -p New1`
 
+---
+### git flow sync - Sync the branch you are currently on. (LBEM Edition)
+
+#### Description
+ This is a shortcut to sync the bugfix/feature branch you are currently on.
+ Syncing updates your branch with the latest changes from the base branch.
+ 
+ For example: If you are on a feature branch named New1 `git flow sync` will 
+ do the same as `git flow feature sync New1`
+
+---
+### git flow propose - Propose the branch you are currently on. (LBEM Edition)
+
+#### Description
+ This is a shortcut to propose the bugfix/feature branch you are currently on as a
+ pull/merge request. This publishes your branch and creates a PR using the 
+ appropriate CLI tool (gh/glab) or opens the PR creation URL in your browser.
+ 
+ For example: If you are on a feature branch named New1 `git flow propose` will 
+ do the same as `git flow feature propose New1`
+

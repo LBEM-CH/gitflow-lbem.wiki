@@ -6,7 +6,7 @@ and that's because they are.
 
 ## General
 As a rule of thumb just imitate the existing code. New code added to
-git-flow AVH Edition is expected to match the overall style of existing code.
+git-flow LBEM Edition is expected to match the overall style of existing code.
 Modifications to existing code is expected to match the style the surrounding
 code already uses (even if it doesn't match the overall style of existing code).
 

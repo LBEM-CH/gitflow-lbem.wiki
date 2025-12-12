@@ -2,7 +2,7 @@
 
 If you prefer a manual installation, please use the following instructions:
 
-	$ git clone https://github.com/CJ-Systems/gitflow-cjs.git
+	$ git clone https://github.com/LBEM-CH/gitflow-lbem.git
 
 Then, you can install git-flow, using:
 

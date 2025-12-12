@@ -3,7 +3,7 @@
 To install git-flow on BSD systems, like FreeBSD. OpenBSD or NetBSD, 
 follow these instructions:
 
-	$ git clone https://github.com/CJ-Systems/gitflow-cjs.git
+	$ git clone https://github.com/LBEM-CH/gitflow-lbem.git
 
 Then, you can install git-flow, using:
 

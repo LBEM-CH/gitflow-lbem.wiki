@@ -4,13 +4,18 @@
 
 Easy as Homebrew itself is:
 
-### Stable release
-    brew tap CJ-Systems/homebrew-gitflow-cjs
-    brew install git-flow-cjs
+### LBEM Edition (recommended)
+    brew tap LBEM-CH/homebrew-gitflow-lbem
+    brew install git-flow-lbem
 
 ### Development release
+    brew tap LBEM-CH/homebrew-gitflow-lbem
+    brew install git-flow-lbem --HEAD
+
+### CJS Edition (base version without LBEM features)
     brew tap CJ-Systems/homebrew-gitflow-cjs
-    brew install git-flow-cjs --HEAD
+    brew install git-flow-cjs
+    
 
 ### Post installation setup
 As per version 1.7.0 there is no need for any post installation setup.
@@ -26,23 +31,23 @@ Create a `~/.gitflow_export` with the content `export FLAGS_GETOPT_CMD="$(brew -
 Even using wget its a one line effort.
 
 ### Stable release
-    wget --no-check-certificate -q -O - https://github.com/CJ-Systems/gitflow-cjs/raw/develop/contrib/gitflow-installer.sh install stable| sudo bash
+    wget --no-check-certificate -q -O - https://github.com/LBEM-CH/gitflow-lbem/raw/develop/contrib/gitflow-installer.sh install stable| sudo bash
 
 ### Development release
-    wget --no-check-certificate -q -O - https://github.com/CJ-Systems/gitflow-cjs/raw/develop/contrib/gitflow-installer.sh install develop| sudo bash
+    wget --no-check-certificate -q -O - https://github.com/LBEM-CH/gitflow-lbem/raw/develop/contrib/gitflow-installer.sh install develop| sudo bash
 
 ## curl
 
 wget: command not found?  curl is only two.  (Note that URL is where the above URL currently redirects.)
 
-    curl https://raw.githubusercontent.com/CJ-Systems/gitflow-cjs/develop/contrib/gitflow-installer.sh > gitflow-installer.sh
+    curl https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh > gitflow-installer.sh
     chmod a+x gitflow-installer.sh
 
 ### Stable release
-    curl -sL https://github.com/CJ-Systems/gitflow-cjs/raw/develop/contrib/gitflow-installer.sh | sudo bash -s install stable
+    curl -sL https://github.com/LBEM-CH/gitflow-lbem/raw/develop/contrib/gitflow-installer.sh | sudo bash -s install stable
 
 ### Development release
-    curl -sL https://github.com/CJ-Systems/gitflow-cjs/raw/develop/contrib/gitflow-installer.sh | sudo bash -s install develop
+    curl -sL https://github.com/LBEM-CH/gitflow-lbem/raw/develop/contrib/gitflow-installer.sh | sudo bash -s install develop
     
 ## Post installation setup
 Install GNU getopt via Homebrew:    

@@ -1,9 +1,22 @@
 # Installing on Windows
 
-For Windows users, [Git for Windows](#git-for-windows) is the recommended method.
+For Windows users, [Git for Windows](#git-for-windows) is the recommended method for the base version.
 
 ## Git for Windows
-Follow the instructions on the [Git for Windows homepage](https://gitforwindows.org/) to install Git for Windows.  As of Git for Windows 2.6.4, GitFlow (AVH edition) is included, so you're all done.
+Follow the instructions on the [Git for Windows homepage](https://gitforwindows.org/) to install Git for Windows.  As of Git for Windows 2.6.4, GitFlow (AVH edition) is included.
+
+**Note:** Git for Windows includes the base AVH edition. For LBEM Edition features (sync, propose, etc.), use the manual installation below.
+
+## LBEM Edition Manual Installation
+
+For the LBEM Edition with additional features:
+
+### Using Git Bash or WSL
+```shell
+git clone https://github.com/LBEM-CH/gitflow-lbem.git
+cd gitflow-lbem
+make install
+```
 
 # Other Methods
 
@@ -21,7 +34,7 @@ during installation).
 You can either install a stable version or the developer version, simply run 
 this command from a Cygwin shell in your `$HOME` and replace `<state>` with either stable or develop
 
-	$ wget -q -O - --no-check-certificate https://raw.githubusercontent.com/CJ-Systems/gitflow-cjs/develop/contrib/gitflow-installer.sh
+	$ wget -q -O - --no-check-certificate https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh
 	$ ./gitflow-installer.sh install <state>
 	$ rm -rf gitflow gitflow-installer.sh
 
@@ -44,9 +57,9 @@ Download the [getopt archive](http://bit.ly/T5ZMHE) which I created. Extract the
 Open the GitHub for Windows Git Shell and check that you are in the GitHub root directory e.g. `C:\GitHub>`
 Clone the GitFlow folder with 
 
-	C:\GitHub> git clone https://github.com/CJ-Systems/gitflow-cjs.git
+	C:\GitHub> git clone https://github.com/LBEM-CH/gitflow-lbem.git
 
-This will clone the GitFlow code into a new `gitflow-cjs` folder in your GitHub directory. You can select a different location if you prefer or you can remove the GitFlow clone later.
+This will clone the GitFlow code into a new `gitflow-lbem` folder in your GitHub directory. You can select a different location if you prefer or you can remove the GitFlow clone later.
 
 Change to the GitFlow directory:
 

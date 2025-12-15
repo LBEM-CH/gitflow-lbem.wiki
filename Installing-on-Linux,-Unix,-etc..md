@@ -1,27 +1,27 @@
 # Installing on Linux, Unix, etc.
 
-## Ubuntu
+## Homebrew (Linuxbrew)
 
-* **Ubuntu 18.04+**: git-flow AVH edition is packaged with Ubuntu. For the base version:
-    ```
-    $ sudo apt-get install git-flow
-    ```
+After installing [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), you can install git-flow LBEM Edition using:
 
-* For the LBEM Edition with additional features (sync, propose, etc.), use the manual installation below.
-
-**NOTE:** The official Ubuntu repositories contain older versions of git-flow. For the latest LBEM Edition features, please use the manual installation.
-
-## Arch Linux (AUR)
-
-gitflow-cjs has been packaged and uploaded to the [AUR](https://aur.archlinux.org/packages/gitflow-cjs). For the base CJS version:
-```
-$ yay -S gitflow-cjs
-```
-```
-$ paru -S gitflow-cjs
+```bash
+# Tap the LBEM-CH Homebrew repository
+brew tap LBEM-CH/homebrew-gitflow-lbem
+# Install git-flow-lbem
+brew install git-flow-lbem
 ```
 
-For the LBEM Edition, use the manual installation below.
+To upgrade to the latest version:
+```bash
+brew update
+brew upgrade git-flow-lbem
+```
+
+For the development version:
+```bash
+brew install git-flow-lbem --HEAD
+```
+
 
 ---
 ## Manual Installation (LBEM Edition)

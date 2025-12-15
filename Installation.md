@@ -138,13 +138,13 @@ For shell completion (bash/zsh/fish), install [gitflow-lbem-completion](https://
 
 git-flow requires GNU `getopt`, which differs from the BSD `getopt` on macOS.
 
-### Checking Your getopt Version
+Checking Your getopt Version
 ```shell
 getopt --version
 ```
 If this returns an error or shows a BSD version, you need to install GNU getopt.
 
-### Common Issues
+## Common Issues
 
 **"flags: FATAL unable to determine getopt version"**
 - Install GNU getopt (see platform-specific instructions above)

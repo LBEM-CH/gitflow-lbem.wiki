@@ -1,8 +1,8 @@
-# Installing git-flow (LBEM Edition)
+The following instructions will guide you through installing git-flow LBEM Edition on various platforms.
 
-## Quick Start (Recommended)
 
-### Homebrew (macOS & Linux)
+The recommended installation methods are via [Homebrew (macOS & Linux)](#homebrew-macos--linux) or the [Installer Script](#installer-script).
+# Homebrew (macOS & Linux)
 
 The easiest way to install git-flow LBEM Edition is via [Homebrew](https://brew.sh/).
 ```bash
@@ -26,7 +26,7 @@ brew install git-flow-lbem --HEAD
 
 **Note:** Homebrew works on both macOS (including Apple Silicon Macs) and Linux via [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux).
 
-### Automated Installer Script
+# Installer Script
 
 Quick one-line installation using the automated installer:
 
@@ -52,7 +52,7 @@ curl -sL https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/
 
 ---
 
-## Manual Installation
+# Manual Installation
 
 ```bash
 git clone https://github.com/LBEM-CH/gitflow-lbem.git
@@ -65,10 +65,14 @@ By default, git-flow will be installed in `/usr/local/bin`. To change the instal
 sudo make prefix=/opt/local install
 ```
 
-### Post-installation Setup
+## Post-installation Setup
 git-flow depends on GNU `getopt`. 
 
-#### Linux
+
+<details>
+
+<summary>Instructions for Linux</summary>
+
 Most Linux distributions come with GNU `getopt` pre-installed. You can verify this by running
 ```bash
 getopt --version
@@ -78,8 +82,13 @@ If it's not installed, use your package manager to install the `util-linux` pack
 - **Fedora/RHEL/CentOS:** `sudo yum install util-linux` or `sudo dnf install util-linux`
 - **Arch Linux:** `sudo pacman -S util-linux`
 - **Alpine Linux:** `sudo apk add util-linux`
+</details>
 
-#### MacOS
+
+<details>
+
+<summary>Instructions for MacOS</summary>
+
 You need to install and configure GNU getopt:
 1. Install GNU getopt via Homebrew:
    ```bash
@@ -93,6 +102,8 @@ You need to install and configure GNU getopt:
    ```bash
    [ -f ~/.gitflow_export ] && source ~/.gitflow_export
    ```
+</details>
+
 
 ---
 
@@ -103,7 +114,7 @@ For installation instructions on **BSD systems**, **Windows**, and other platfor
 
 ---
 
-## Next Steps
+## Verification & Initialization
 
 After installation, you can check the installed version by running:
 ```bash

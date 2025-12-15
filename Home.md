@@ -7,9 +7,16 @@ git-flow LBEM Edition is a fork of [gitflow-cjs](https://github.com/CJ-Systems/g
 The LBEM Edition adds several productivity features on top of gitflow-cjs:
 
 * **Sync command** - Synchronize your feature/bugfix branch with updates from the base branch (inspired by git-town)
+* **Sync prune** - Automatically clean up stale local branches whose remote tracking branches have been deleted
 * **Propose command** - Create pull/merge requests directly from the command line
+* **PR alias** - Use `git flow feature pr` as shorthand for `git flow feature propose`
+* **Draft PRs** - Create draft pull requests with `--draft` flag or configure as default
+* **PR assignees/reviewers** - Set assignees and reviewers with `--assignee` and `--reviewer` flags
+* **PR labels** - Add labels with `--label` flag or auto-label based on branch type
+* **GitHub/GitLab releases** - Create releases automatically with `--create-release` on finish
 * **Configurable finish mode** - Choose between classic merge, propose PR, or ask each time
 * **Team configuration file** - Share git-flow settings via a `.gitflow` file in your repository
+* **GitHub-merge detection** - Safely finish branches that were merged via GitHub/GitLab web UI
 
 # What is git-flow?
 git-flow is a collection of Git extensions to provide high-level 

@@ -43,7 +43,7 @@ fetch from origin before performing finish
 Finish hotfix branch _\<version>_
 
 #### Synopsis
-git flow hotfix finish [-h] [-F] [-s] [-u] [-m | -f ] [-p] [-k] [-n] [-b] _\<version>_
+git flow hotfix finish [-h] [-F] [-s] [-u] [-m | -f ] [-p] [-k] [-n] [-b] [-9] _\<version>_
 
 #### Options
 -h,--[no]help  
@@ -89,6 +89,22 @@ Use given tag name
 
 -b,--[no]nobackmerge  
   don't back-merge master, or tag if applicable, in develop
+
+-9,--[no]create-release  
+Create a GitHub/GitLab release after finishing (LBEM Edition)
+
+#### GitHub/GitLab Releases (LBEM Edition)
+When `--create-release` is specified, the command will:
+1. Complete the standard hotfix finish (merge, tag, etc.)
+2. Push the tag to origin (required for release creation)
+3. Create a GitHub/GitLab release using the CLI tool:
+   - GitHub: uses `gh release create`
+   - GitLab: uses `glab release create`
+
+The release notes are auto-generated from commits since the last tag.
+
+#### Configuration
+- `gitflow.hotfix.finish.create-release` - Set to `true` to create releases by default
 
 ---
 
@@ -169,3 +185,29 @@ show this help
 
 --showcommands  
 Show git commands while executing them
+
+---
+
+### git flow hotfix sync - Sync hotfix branch (LBEM Edition)
+
+#### Description
+Synchronize hotfix branch _\<name>_ with the production branch. This command fetches updates from origin and updates the hotfix branch with any changes from the production branch.
+
+#### Synopsis
+git flow hotfix sync [-h] [\<name|nameprefix>]
+
+#### Options
+-h,--[no]help  
+show this help
+
+--showcommands  
+Show git commands while executing them
+
+#### Behavior
+1. Stashes any uncommitted changes
+2. Fetches updates from origin
+3. Updates the production branch (e.g., main/master) with remote changes
+4. Merges production branch into hotfix branch (if there are changes)
+5. Restores stashed changes
+
+This is useful when multiple hotfixes are in progress and one has been merged to production.

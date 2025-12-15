@@ -79,6 +79,14 @@ squash feature during merge
 --no-ff  
 never fast-forward during the merge
 
+#### GitHub/GitLab Merge Detection (LBEM Edition)
+If you merged your feature branch on GitHub/GitLab (e.g., via the web UI after `git flow feature propose`), `finish` will detect this automatically:
+- If the remote branch is deleted but changes are already merged into the base branch
+- The command will simply clean up the local branch
+- No merge is performed (since the changes are already in the base branch)
+
+This allows you to use `propose` to create a PR, merge it on GitHub/GitLab, and then run `finish` to clean up your local branch.
+
 ---
 
 ### git flow feature publish - Publish feature branch
@@ -232,10 +240,10 @@ Show git commands while executing them
 ### git flow feature sync - Sync feature branch (LBEM Edition)
 
 #### Description
-Synchronize feature branch _\<name>_ with the base branch. This command fetches updates from origin, updates the base branch (develop), and rebases or merges your feature branch on top of it. Inspired by git-town sync.
+Synchronize feature branch _\<name>_ with the base branch. This command fetches updates from origin, updates the base branch (develop), and rebases or merges your feature branch on top of it. Optionally prunes stale branches. Inspired by git-town sync.
 
 #### Synopsis
-git flow feature sync [-h] [\<name|nameprefix>]
+git flow feature sync [-h] [--prune] [\<name|nameprefix>]
 
 #### Options
 -h,--[no]help  
@@ -244,26 +252,40 @@ show this help
 --showcommands  
 Show git commands while executing them
 
+--prune  
+After syncing, prune local branches whose tracking remote branches no longer exist (e.g., branches merged via GitHub PR)
+
 #### Behavior
 1. Stashes any uncommitted changes
-2. Fetches updates from origin
+2. Fetches updates from origin (with --prune to clean up deleted remote refs)
 3. Updates the base branch (e.g., develop) with remote changes
 4. Rebases or merges your feature branch (based on `syncstrategy` config)
 5. Optionally pushes your branch to origin
-6. Restores stashed changes
+6. If `--prune` is specified, prompts to delete stale local branches (branches whose remote tracking branch is gone)
+7. Restores stashed changes
+
+#### Prune Safety
+When using `--prune`, the command will:
+- Skip branches that have unpushed commits (local changes not on remote)
+- Prompt for confirmation before deleting each stale branch
+- Show which branches are being skipped due to local changes
 
 #### Configuration
 - `gitflow.syncstrategy` - Set to `rebase` (default) or `merge`
+- `gitflow.sync.prune` - Set to `true` to enable prune by default
 
 ---
 
 ### git flow feature propose - Propose feature as PR (LBEM Edition)
 
+Alias: `git flow feature pr`
+
 #### Description
 Publish feature branch and create a pull/merge request. Uses GitHub CLI (`gh`) or GitLab CLI (`glab`) if available, otherwise opens the PR creation URL in your browser.
 
 #### Synopsis
-git flow feature propose [-h] [\<name|nameprefix>]
+git flow feature propose [-h] [-d] [-a \<user>] [-R \<user>] [-l \<label>] [\<name|nameprefix>]  
+git flow feature pr [-h] [-d] [-a \<user>] [-R \<user>] [-l \<label>] [\<name|nameprefix>]
 
 #### Options
 -h,--[no]help  
@@ -271,6 +293,18 @@ show this help
 
 --showcommands  
 Show git commands while executing them
+
+-d,--[no]draft  
+Create the pull request as a draft
+
+-a,--assignee \<user>  
+Assign users to the pull request (comma-separated for multiple)
+
+-R,--reviewer \<user>  
+Request reviews from users (comma-separated for multiple)
+
+-l,--label \<label>  
+Add labels to the pull request (comma-separated for multiple)
 
 #### Behavior
 1. Publishes the feature branch to origin (if not already published)
@@ -284,3 +318,8 @@ Show git commands while executing them
 #### Configuration
 - `gitflow.proposeopen` - Set to `true` (default) or `false` to control browser auto-open
 - `gitflow.finishmode` - Set to `propose` to use propose instead of finish by default
+- `gitflow.feature.propose.draft` - Set to `true` to create draft PRs by default
+- `gitflow.feature.propose.assignee` - Default assignee(s) for PRs
+- `gitflow.feature.propose.reviewer` - Default reviewer(s) for PRs
+- `gitflow.feature.propose.labels` - Default label(s) for PRs
+- `gitflow.feature.propose.autolabel` - Set to `true` to auto-add "feature" label

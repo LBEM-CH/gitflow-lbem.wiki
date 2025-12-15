@@ -43,7 +43,7 @@ fetch from origin before performing finish
 Finish a release branch
 
 #### Synopsis
-git flow release finish [-h] [-F] [-s] [-u] [-m | -f] [-p] [-k] [-n] [-b] [-S] \<version>
+git flow release finish [-h] [-F] [-s] [-u] [-m | -f] [-p] [-k] [-n] [-b] [-S] [-9] \<version>
 
 #### Options
 -h,--[no]help  
@@ -101,6 +101,22 @@ squash release during merge
 
 --ff-master  
 Fast forward master branch if possible
+
+-9,--[no]create-release  
+Create a GitHub/GitLab release after finishing (LBEM Edition)
+
+#### GitHub/GitLab Releases (LBEM Edition)
+When `--create-release` is specified, the command will:
+1. Complete the standard release finish (merge, tag, etc.)
+2. Push the tag to origin (required for release creation)
+3. Create a GitHub/GitLab release using the CLI tool:
+   - GitHub: uses `gh release create`
+   - GitLab: uses `glab release create`
+
+The release notes are auto-generated from commits since the last tag.
+
+#### Configuration
+- `gitflow.release.finish.create-release` - Set to `true` to create releases by default
 
 ---
 
@@ -290,4 +306,30 @@ do an interactive rebase
 
 -p, --[no]preserve-merges  
 preserve merges
+
+---
+
+### git flow release sync - Sync release branch (LBEM Edition)
+
+#### Description
+Synchronize release branch _\<name>_ with the production branch. This command fetches updates from origin and updates the release branch with any changes from the production branch.
+
+#### Synopsis
+git flow release sync [-h] [\<name|nameprefix>]
+
+#### Options
+-h,--[no]help  
+show this help
+
+--showcommands  
+Show git commands while executing them
+
+#### Behavior
+1. Stashes any uncommitted changes
+2. Fetches updates from origin
+3. Updates the production branch (e.g., main/master) with remote changes
+4. Merges production branch into release branch (if there are changes)
+5. Restores stashed changes
+
+This is useful when hotfixes have been applied to production that need to be incorporated into an in-progress release.
  

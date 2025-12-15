@@ -114,6 +114,12 @@ bugfix.rebase.preserve-merges - preserve-merges - boolean
 bugfix.delete.force - force - boolean  
 bugfix.delete.remote - remote - boolean  
 
+bugfix.propose.draft - draft - boolean (LBEM Edition)  
+bugfix.propose.assignee - assignee - string (LBEM Edition)  
+bugfix.propose.reviewer - reviewer - string (LBEM Edition)  
+bugfix.propose.labels - label - string (LBEM Edition)  
+bugfix.propose.autolabel - autolabel - boolean (LBEM Edition)  
+
 #### git-flow feature
 feature.start.fetch - fetch - boolean
 
@@ -135,6 +141,12 @@ feature.rebase.preserve-merges - preserve-merges - boolean
 feature.delete.force - force - boolean  
 feature.delete.remote - remote - boolean  
 
+feature.propose.draft - draft - boolean (LBEM Edition)  
+feature.propose.assignee - assignee - string (LBEM Edition)  
+feature.propose.reviewer - reviewer - string (LBEM Edition)  
+feature.propose.labels - label - string (LBEM Edition)  
+feature.propose.autolabel - autolabel - boolean (LBEM Edition)  
+
 #### git-flow hotfix
 hotfix.start.fetch - fetch - boolean  
 
@@ -150,6 +162,7 @@ hotfix.finish.nobackmerge - nobackmerge - boolean
 hotfix.finish.signingkey - signingkey - string  
 hotfix.finish.message - message - string  
 hotfix.finish.messagefile - messagefile - string  
+hotfix.finish.create-release - create-release - boolean (LBEM Edition)  
 
 hotfix.rebase.interactive - interactive - boolean  
 hotfix.rebase.preserve-merges - preserve-merges - boolean  
@@ -158,6 +171,9 @@ hotfix.delete.force - force - boolean
 
 #### git-flow init
 init.defaults - defaults - boolean  
+
+#### git-flow sync (LBEM Edition)
+sync.prune - prune - boolean  
 
 #### git-flow release
 release.start.fetch - fetch - boolean  
@@ -176,6 +192,7 @@ release.finish.squash-info - squash-info - boolean
 release.finish.signingkey - signingkey - string  
 release.finish.message - message - string  
 release.finish.messagefile - messagefile - string  
+release.finish.create-release - create-release - boolean (LBEM Edition)  
 
 release.branch.fetch - fetch - boolean  
 release.branch.sign - sign - boolean  
@@ -239,6 +256,17 @@ git flow config set syncstrategy <strategy>
 | `rebase` | Rebase feature/bugfix branch on base branch (default) |
 | `merge`  | Merge base branch into feature/bugfix branch          |
 
+#### Sync Prune
+Controls whether sync automatically prunes stale local branches.
+
+```shell
+git config gitflow.sync.prune true
+```
+
+When enabled, `git flow feature sync` and `git flow bugfix sync` will prompt to delete local branches whose remote tracking branches have been deleted (e.g., branches merged via GitHub PR).
+
+**Safety:** Branches with unpushed local commits are never auto-deleted.
+
 #### Propose Browser Open
 Controls whether the browser opens automatically when using `propose`.
 
@@ -251,6 +279,56 @@ git flow config set proposeopen <boolean>
 | `true`  | Auto-open browser for PR URL (default) |
 | `false` | Only print PR URL, don't open browser  |
 
+#### Propose Draft
+Controls whether PRs are created as drafts by default.
+
+```shell
+git config gitflow.feature.propose.draft true
+git config gitflow.bugfix.propose.draft true
+```
+
+#### Propose Assignee
+Default assignee(s) for PRs created with `propose`.
+
+```shell
+git config gitflow.feature.propose.assignee "username"
+git config gitflow.bugfix.propose.assignee "user1,user2"
+```
+
+#### Propose Reviewer
+Default reviewer(s) for PRs created with `propose`.
+
+```shell
+git config gitflow.feature.propose.reviewer "reviewer1"
+git config gitflow.bugfix.propose.reviewer "reviewer1,reviewer2"
+```
+
+#### Propose Labels
+Default label(s) for PRs created with `propose`.
+
+```shell
+git config gitflow.feature.propose.labels "enhancement"
+git config gitflow.bugfix.propose.labels "bug,fix"
+```
+
+#### Propose Autolabel
+Automatically add branch type as a label (e.g., "feature" or "bugfix").
+
+```shell
+git config gitflow.feature.propose.autolabel true
+git config gitflow.bugfix.propose.autolabel true
+```
+
+#### Create GitHub/GitLab Releases
+Controls whether releases are created automatically on release/hotfix finish.
+
+```shell
+git config gitflow.release.finish.create-release true
+git config gitflow.hotfix.finish.create-release true
+```
+
+When enabled, `git flow release finish` and `git flow hotfix finish` will create a GitHub/GitLab release using the CLI tools (`gh` or `glab`).
+
 #### Example LBEM Configuration
 
 ```shell
@@ -258,6 +336,18 @@ git flow config set proposeopen <boolean>
 git flow config set finishmode propose
 git flow config set syncstrategy rebase
 git flow config set proposeopen true
+
+# Configure propose defaults
+git config gitflow.feature.propose.draft true
+git config gitflow.feature.propose.reviewer "lead-dev"
+git config gitflow.feature.propose.autolabel true
+
+# Enable sync pruning
+git config gitflow.sync.prune true
+
+# Enable GitHub releases
+git config gitflow.release.finish.create-release true
+git config gitflow.hotfix.finish.create-release true
 
 # Export to share with team
 git flow config export

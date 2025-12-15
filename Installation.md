@@ -5,7 +5,7 @@ The recommended installation methods are via [Homebrew (macOS & Linux)](#homebre
 # Homebrew (macOS & Linux)
 
 The easiest way to install git-flow LBEM Edition is via [Homebrew](https://brew.sh/).
-```bash
+```shell
 # Tap the LBEM-CH Homebrew repository
 brew tap LBEM-CH/homebrew-gitflow-lbem
 
@@ -14,13 +14,13 @@ brew install git-flow-lbem
 ```
 
 To upgrade to the latest version:
-```bash
+```shell
 brew update
 brew upgrade git-flow-lbem
 ```
 
 For the development version:
-```bash
+```shell
 brew install git-flow-lbem --HEAD
 ```
 
@@ -31,22 +31,22 @@ brew install git-flow-lbem --HEAD
 Quick one-line installation using the automated installer:
 
 **Stable release:**
-```bash
+```shell
 wget -q https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh && sudo bash gitflow-installer.sh install stable; rm gitflow-installer.sh
 ```
 
 Or using curl:
-```bash
+```shell
 curl -sL https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh | sudo bash -s install stable
 ```
 
 **Development release:**
-```bash
+```shell
 wget -q https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh && sudo bash gitflow-installer.sh install develop; rm gitflow-installer.sh
 ```
 
 Or using curl:
-```bash
+```shell
 curl -sL https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/gitflow-installer.sh | sudo bash -s install develop
 ```
 
@@ -54,14 +54,14 @@ curl -sL https://raw.githubusercontent.com/LBEM-CH/gitflow-lbem/develop/contrib/
 
 # Manual Installation
 
-```bash
+```shell
 git clone https://github.com/LBEM-CH/gitflow-lbem.git
 cd gitflow-lbem
 sudo make install
 ```
 
 By default, git-flow will be installed in `/usr/local/bin`. To change the installation prefix:
-```bash
+```shell
 sudo make prefix=/opt/local install
 ```
 
@@ -74,7 +74,7 @@ git-flow depends on GNU `getopt`.
 <summary>Instructions for Linux</summary>
 
 Most Linux distributions come with GNU `getopt` pre-installed. You can verify this by running
-```bash
+```shell
 getopt --version
 ``` 
 If it's not installed, use your package manager to install the `util-linux` package:
@@ -91,15 +91,15 @@ If it's not installed, use your package manager to install the `util-linux` pack
 
 You need to install and configure GNU getopt:
 1. Install GNU getopt via Homebrew:
-   ```bash
+   ```shell
    brew install gnu-getopt
    ```
 2. Create `~/.gitflow_export` with the following content:
-   ```bash
+   ```shell
    export FLAGS_GETOPT_CMD="$(brew --prefix gnu-getopt)/bin/getopt"
    ```
 3. Source this file in your shell configuration (`~/.zshrc` or `~/.bash_profile`):
-   ```bash
+   ```shell
    [ -f ~/.gitflow_export ] && source ~/.gitflow_export
    ```
 </details>
@@ -107,23 +107,23 @@ You need to install and configure GNU getopt:
 
 ---
 
-## Other Platforms
+# Other Platforms
 
 For installation instructions on **BSD systems**, **Windows**, and other platforms, please refer to the [gitflow-cjs Installation Wiki](https://github.com/CJ-Systems/gitflow-cjs/wiki/Installation). The installation process is identical—just replace `CJ-Systems/gitflow-cjs` with `LBEM-CH/gitflow-lbem` in the clone URLs.
 
 
 ---
 
-## Verification & Initialization
+# Verification & Initialization
 
 After installation, you can check the installed version by running:
-```bash
+```shell
 git flow version
 # Should output something like: X.X.X-lbem.X
 ```
 
 To initialize git-flow in your repository, run:
-```bash
+```Shell
 cd your-repo
 git flow init
 ```
@@ -132,19 +132,19 @@ For shell completion (bash/zsh/fish), install [gitflow-lbem-completion](https://
 
 ---
 
-## Troubleshooting
+# Troubleshooting
 
-### GNU getopt Requirement
+## GNU getopt Requirement
 
 git-flow requires GNU `getopt`, which differs from the BSD `getopt` on macOS.
 
-#### Checking Your getopt Version
-```bash
+### Checking Your getopt Version
+```shell
 getopt --version
 ```
 If this returns an error or shows a BSD version, you need to install GNU getopt.
 
-#### Common Issues
+### Common Issues
 
 **"flags: FATAL unable to determine getopt version"**
 - Install GNU getopt (see platform-specific instructions above)

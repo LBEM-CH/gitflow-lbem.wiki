@@ -25,12 +25,7 @@ The LBEM Edition is based on the CJS Edition, which is an updated fork of the AV
 the internal commands have been rewritten to speed up the software. 
 
 ## Installing git-flow
-
-* [Linux](https://github.com/LBEM-CH/gitflow-lbem/wiki/Installing-on-Linux,-Unix,-etc.) (and Unix, etc.)
-* [BSD](https://github.com/LBEM-CH/gitflow-lbem/wiki/Installing-on-BSD-systems)
-* [Mac OS X](https://github.com/LBEM-CH/gitflow-lbem/wiki/Installing-on-Mac-OS-X)
-* [Manual installation](https://github.com/LBEM-CH/gitflow-lbem/wiki/Installing-manually)
-* [Windows](https://github.com/LBEM-CH/gitflow-lbem/wiki/Installing-on-Windows)
+Please refer to the [Installation Instructions](Installation.md) for detailed installation steps for your platform.
 
 ## Reference
 * [General](https://github.com/LBEM-CH/gitflow-lbem/wiki/Reference:-General) An overview of general commands, like shortcuts.
@@ -72,9 +67,5 @@ If submitting a pull request addressing an issue with the upstream gitflow-cjs o
 For any new PRs you can use one of the keywords from [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword) to automatically close the related issue.
 
 ### Guidelines
-We have set up some simple guidelines and policies to keep things simple and 
-streamlined.
 * [Reporting issues/new features](https://github.com/LBEM-CH/gitflow-lbem/wiki/Reporting-issues-new-features)
-* [Coding guidelines](https://github.com/LBEM-CH/gitflow-lbem/wiki/Coding-guidelines)
-
-[https://github.com/LBEM-CH/gitflow-lbem]: https://github.com/LBEM-CH/gitflow-lbem
+* We follow the [Coding guidelines](https://github.com/CJ-Systems/gitflow-cjs/wiki/Coding-guidelines) from the [gitflow-cjs](https://github.com/CJ-Systems/gitflow-cjs/) project.

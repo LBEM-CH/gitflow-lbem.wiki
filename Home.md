@@ -25,7 +25,7 @@ The LBEM Edition is based on the CJS Edition, which is an updated fork of the AV
 the internal commands have been rewritten to speed up the software. 
 
 ## Installing git-flow
-Please refer to the [Installation Instructions](Installation.md) for detailed installation steps for your platform.
+Please refer to the [Installation Instructions](Installation) for detailed installation steps for your platform.
 
 ## Reference
 * [General](https://github.com/LBEM-CH/gitflow-lbem/wiki/Reference:-General) An overview of general commands, like shortcuts.
